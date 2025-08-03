@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paripakvata | Pregnancy Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary: #8e44ad;
+            --primary-light: #9b59b6;
+            --primary-dark: #7d3c98;
+            --secondary: #f1c40f;
+            --light: #f9f9f9;
+            --dark: #333;
+            --text: #555;
+            --white: #fff;
+            --gray: #e0e0e0;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: var(--text);
+        }
+        
+        .navbar {
+            background-color: var(--white);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .logo i {
+            color: var(--primary);
+            font-size: 1.8rem;
+        }
+        
+        .logo h1 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .nav-links a.active {
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .user-avatar-small {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: var(--primary-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .dashboard-container {
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-header {
+            margin-bottom: 2rem;
+        }
+        
+        .section-header h2 {
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .section-header p {
+            color: var(--text);
+        }
+        
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 10px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: var(--secondary);
+            color: var(--dark);
+        }
+        
+        .btn-secondary:hover {
+            background: #f39c12;
+        }
+        
+        .tracker-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .tracker-card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .tracker-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .tracker-progress {
+            margin-top: 1rem;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background: var(--gray);
+            border-radius: 5px;
+            overflow: hidden;
+            margin-top: 0.5rem;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: var(--primary);
+            border-radius: 5px;
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        .week-indicator {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 0.5rem;
+            font-size: 0.8rem;
+            color: var(--text);
+        }
+        
+        .milestone-container {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+        }
+        
+        .milestone-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .milestone-card {
+            background: var(--light);
+            border-radius: 15px;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .milestone-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .milestone-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .milestone-card.completed .milestone-icon {
+            background: var(--secondary);
+        }
+        
+        .milestone-card.completed h4 {
+            color: var(--secondary);
+        }
+        
+        .milestone-card.completed p {
+            text-decoration: line-through;
+            opacity: 0.7;
+        }
+        
+        .symptom-tracker {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .symptom-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .symptom-card {
+            background: var(--light);
+            border-radius: 15px;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .symptom-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .symptom-card.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .symptom-icon {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .symptom-card.active .symptom-icon {
+            color: white;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 500px;
+            padding: 2rem;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .form-group input, 
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid var(--gray);
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-baby-carriage"></i>
+            <h1>Paripakvata</h1>
+        </div>
+        <div class="nav-links">
+            <a href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a>
+            <a href="tracker.html" class="active"><i class="fas fa-chart-line"></i> Tracker</a>
+            <a href="resources.html"><i class="fas fa-book"></i> Resources</a>
+            <a href="community.html"><i class="fas fa-users"></i> Community</a>
+        </div>
+        <div class="user-profile">
+            <div class="user-avatar-small">ME</div>
+        </div>
+    </nav>
+    
+    <div class="dashboard-container">
+        <div class="section-header">
+            <h2><i class="fas fa-chart-line"></i> Pregnancy Tracker</h2>
+            <p>Track your pregnancy journey, symptoms, and important milestones</p>
+        </div>
+        
+        <div class="tracker-container">
+            <div class="tracker-card">
+                <div class="tracker-header">
+                    <h3>Pregnancy Progress</h3>
+                    <span>Week <span id="currentWeek">14</span>/40</span>
+                </div>
+                <p>You're in your second trimester! Baby is about the size of a lemon.</p>
+                <div class="tracker-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="pregnancyProgress" style="width: 35%"></div>
+                    </div>
+                    <div class="week-indicator">
+                        <span>Week 1</span>
+                        <span>Week 40</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tracker-card">
+                <div class="tracker-header">
+                    <h3>Next Appointment</h3>
+                    <button class="btn" id="addAppointmentBtn">
+                        <i class="fas fa-plus"></i> Add
+                    </button>
+                </div>
+                <div id="appointmentList">
+                    <p><strong>Upcoming:</strong> Prenatal Checkup</p>
+                    <p><i class="fas fa-calendar-alt"></i> May 15, 2024 at 10:30 AM</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Dr. Smith's Clinic</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="milestone-container">
+            <div class="tracker-header">
+                <h3>Pregnancy Milestones</h3>
+            </div>
+            <div class="milestone-grid" id="milestoneGrid">
+                <!-- Milestones will be added here by JavaScript -->
+            </div>
+        </div>
+        
+        <div class="symptom-tracker">
+            <div class="tracker-header">
+                <h3>Symptom Tracker</h3>
+                <span id="symptomDate">Today, May 10, 2024</span>
+            </div>
+            <div class="symptom-grid" id="symptomGrid">
+                <!-- Symptoms will be added here by JavaScript -->
+            </div>
+            <button class="btn" style="margin-top: 1.5rem;" id="logSymptomsBtn">
+                <i class="fas fa-save"></i> Log Symptoms
+            </button>
+        </div>
+    </div>
+    
+    <!-- Appointment Modal -->
+    <div class="modal" id="appointmentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Appointment</h3>
+                <button class="close-modal" id="closeAppointmentModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="appointmentType">Appointment Type</label>
+                    <select id="appointmentType">
+                        <option value="Prenatal Checkup">Prenatal Checkup</option>
+                        <option value="Ultrasound">Ultrasound</option>
+                        <option value="Blood Test">Blood Test</option>
+                        <option value="Glucose Test">Glucose Test</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="appointmentDate">Date</label>
+                    <input type="date" id="appointmentDate">
+                </div>
+                <div class="form-group">
+                    <label for="appointmentTime">Time</label>
+                    <input type="time" id="appointmentTime">
+                </div>
+                <div class="form-group">
+                    <label for="appointmentLocation">Location</label>
+                    <input type="text" id="appointmentLocation" placeholder="Doctor's name or clinic">
+                </div>
+                <div class="form-group">
+                    <label for="appointmentNotes">Notes</label>
+                    <textarea id="appointmentNotes" placeholder="Any special instructions?"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" id="saveAppointmentBtn">
+                    <i class="fas fa-save"></i> Save
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set up pregnancy progress
+            updatePregnancyProgress();
+            
+            // Load milestones
+            loadMilestones();
+            
+            // Load symptoms
+            loadSymptoms();
+            
+            // Set up modal functionality
+            setupModals();
+        });
+        
+        function updatePregnancyProgress() {
+            // In a real app, this would calculate based on due date
+            const currentWeek = 14;
+            const progressPercent = (currentWeek / 40) * 100;
+            
+            document.getElementById('currentWeek').textContent = currentWeek;
+            document.getElementById('pregnancyProgress').style.width = `${progressPercent}%`;
+        }
+        
+        function loadMilestones() {
+            const milestones = [
+                { id: 1, name: "First Trimester", description: "Weeks 1-12", icon: "fas fa-seedling", completed: true },
+                { id: 2, name: "First Ultrasound", description: "Usually around week 8-12", icon: "fas fa-procedures", completed: true },
+                { id: 3, name: "Second Trimester", description: "Weeks 13-27", icon: "fas fa-leaf", completed: true },
+                { id: 4, name: "Gender Reveal", description: "Usually around week 16-20", icon: "fas fa-venus-mars", completed: false },
+                { id: 5, name: "Anatomy Scan", description: "Around week 20", icon: "fas fa-x-ray", completed: false },
+                { id: 6, name: "Third Trimester", description: "Weeks 28-40", icon: "fas fa-baby", completed: false },
+                { id: 7, name: "Baby Shower", description: "Usually around week 28-32", icon: "fas fa-gifts", completed: false },
+                { id: 8, name: "Birth Plan", description: "Complete by week 36", icon: "fas fa-file-medical", completed: false }
+            ];
+            
+            const milestoneGrid = document.getElementById('milestoneGrid');
+            milestoneGrid.innerHTML = '';
+            
+            milestones.forEach(milestone => {
+                const milestoneCard = document.createElement('div');
+                milestoneCard.className = `milestone-card ${milestone.completed ? 'completed' : ''}`;
+                milestoneCard.innerHTML = `
+                    <div class="milestone-icon">
+                        <i class="${milestone.icon}"></i>
+                    </div>
+                    <h4>${milestone.name}</h4>
+                    <p>${milestone.description}</p>
+                `;
+                
+                milestoneCard.addEventListener('click', function() {
+                    // Toggle completed status
+                    milestone.completed = !milestone.completed;
+                    this.classList.toggle('completed');
+                });
+                
+                milestoneGrid.appendChild(milestoneCard);
+            });
+        }
+        
+        function loadSymptoms() {
+            const symptoms = [
+                { id: 1, name: "Nausea", icon: "fas fa-toilet", active: false },
+                { id: 2, name: "Fatigue", icon: "fas fa-bed", active: true },
+                { id: 3, name: "Heartburn", icon: "fas fa-fire", active: false },
+                { id: 4, name: "Back Pain", icon: "fas fa-bone", active: true },
+                { id: 5, name: "Swelling", icon: "fas fa-hand-paper", active: false },
+                { id: 6, name: "Headache", icon: "fas fa-head-side-virus", active: false },
+                { id: 7, name: "Mood Swings", icon: "fas fa-smile-beam", active: true },
+                { id: 8, name: "Cravings", icon: "fas fa-ice-cream", active: false }
+            ];
+            
+            const symptomGrid = document.getElementById('symptomGrid');
+            symptomGrid.innerHTML = '';
+            
+            symptoms.forEach(symptom => {
+                const symptomCard = document.createElement('div');
+                symptomCard.className = `symptom-card ${symptom.active ? 'active' : ''}`;
+                symptomCard.innerHTML = `
+                    <div class="symptom-icon">
+                        <i class="${symptom.icon}"></i>
+                    </div>
+                    <p>${symptom.name}</p>
+                `;
+                
+                symptomCard.addEventListener('click', function() {
+                    // Toggle active status
+                    symptom.active = !symptom.active;
+                    this.classList.toggle('active');
+                });
+                
+                symptomGrid.appendChild(symptomCard);
+            });
+        }
+        
+        function setupModals() {
+            // Appointment Modal
+            const appointmentModal = document.getElementById('appointmentModal');
+            const addAppointmentBtn = document.getElementById('addAppointmentBtn');
+            const closeAppointmentModal = document.getElementById('closeAppointmentModal');
+            const saveAppointmentBtn = document.getElementById('saveAppointmentBtn');
+            
+            addAppointmentBtn.addEventListener('click', () => {
+                appointmentModal.style.display = 'flex';
+            });
+            
+            closeAppointmentModal.addEventListener('click', () => {
+                appointmentModal.style.display = 'none';
+            });
+            
+            saveAppointmentBtn.addEventListener('click', () => {
+                const type = document.getElementById('appointmentType').value;
+                const date = document.getElementById('appointmentDate').value;
+                const time = document.getElementById('appointmentTime').value;
+                const location = document.getElementById('appointmentLocation').value;
+                const notes = document.getElementById('appointmentNotes').value;
+                
+                if (!date || !time || !location) {
+                    alert('Please fill in all required fields');
+                    return;
+                }
+                
+                // Format the date
+                const formattedDate = new Date(date).toLocaleDateString('en-US', { 
+                    weekday: 'long', 
+                    year: 'numeric', 
+                    month: 'long', 
+                    day: 'numeric' 
+                });
+                
+                // Format the time
+                const formattedTime = new Date(`2000-01-01T${time}`).toLocaleTimeString('en-US', { 
+                    hour: '2-digit', 
+                    minute: '2-digit' 
+                });
+                
+                // Update the UI
+                const appointmentList = document.getElementById('appointmentList');
+                appointmentList.innerHTML = `
+                    <p><strong>Upcoming:</strong> ${type}</p>
+                    <p><i class="fas fa-calendar-alt"></i> ${formattedDate} at ${formattedTime}</p>
+                    <p><i class="fas fa-map-marker-alt"></i> ${location}</p>
+                    ${notes ? `<p><i class="fas fa-sticky-note"></i> ${notes}</p>` : ''}
+                `;
+                
+                // Close modal
+                appointmentModal.style.display = 'none';
+                
+                // Reset form
+                document.getElementById('appointmentType').value = 'Prenatal Checkup';
+                document.getElementById('appointmentDate').value = '';
+                document.getElementById('appointmentTime').value = '';
+                document.getElementById('appointmentLocation').value = '';
+                document.getElementById('appointmentNotes').value = '';
+            });
+            
+            // Log Symptoms Button
+            document.getElementById('logSymptomsBtn').addEventListener('click', function() {
+                const activeSymptoms = Array.from(document.querySelectorAll('.symptom-card.active')).map(card => {
+                    return card.querySelector('p').textContent;
+                });
+                
+                if (activeSymptoms.length === 0) {
+                    alert('No symptoms selected. Please select at least one symptom to log.');
+                    return;
+                }
+                
+                this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+                this.disabled = true;
+                
+                // Simulate saving to database
+                setTimeout(() => {
+                    alert(`Logged symptoms for today: ${activeSymptoms.join(', ')}`);
+                    this.innerHTML = '<i class="fas fa-save"></i> Log Symptoms';
+                    this.disabled = false;
+                }, 1500);
+            });
+        }
+    </script>
+</body>
+</html>

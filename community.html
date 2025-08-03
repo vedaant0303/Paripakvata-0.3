@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paripakvata | Community</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@4/dist/tesseract.min.js"></script>
+    <style>
+        :root {
+            --primary: #8e44ad;
+            --primary-light: #9b59b6;
+            --primary-dark: #7d3c98;
+            --secondary: #f1c40f;
+            --light: #f9f9f9;
+            --dark: #333;
+            --text: #555;
+            --white: #fff;
+            --gray: #e0e0e0;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: var(--text);
+        }
+        
+        .navbar {
+            background-color: var(--white);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .logo i {
+            color: var(--primary);
+            font-size: 1.8rem;
+        }
+        
+        .logo h1 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .nav-links a.active {
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .user-avatar-small {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: var(--primary-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .dashboard-container {
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 2rem;
+        }
+        
+        .main-content {
+            grid-column: 1;
+        }
+        
+        .sidebar {
+            grid-column: 2;
+        }
+        
+        .section-header {
+            margin-bottom: 2rem;
+        }
+        
+        .section-header h2 {
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .section-header p {
+            color: var(--text);
+        }
+        
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 10px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: var(--secondary);
+            color: var(--dark);
+        }
+        
+        .btn-secondary:hover {
+            background: #f39c12;
+        }
+        
+        .forum-container {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+        }
+        
+        .due-date-groups {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            overflow-x: auto;
+            padding-bottom: 1rem;
+        }
+        
+        .due-date-group {
+            min-width: 120px;
+            padding: 0.8rem 1.2rem;
+            background: var(--light);
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid var(--secondary);
+        }
+        
+        .due-date-group.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .forum-posts {
+            display: grid;
+            gap: 1.5rem;
+        }
+        
+        .forum-post {
+            background: var(--light);
+            border-radius: 15px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .forum-post:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .post-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--primary-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .post-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .post-actions button {
+            background: none;
+            border: none;
+            color: var(--text);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-size: 0.9rem;
+        }
+        
+        .post-actions button:hover {
+            color: var(--primary);
+        }
+        
+        .new-post-form {
+            margin-top: 2rem;
+            background: var(--light);
+            padding: 1.5rem;
+            border-radius: 15px;
+        }
+        
+        .new-post-form textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid var(--secondary);
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            margin-bottom: 1rem;
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        /* Document Scanner Styles */
+        .scanner-container {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+        }
+        
+        .scanner-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+        
+        .scanner-preview {
+            width: 100%;
+            height: 200px;
+            background: var(--light);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .scanner-preview img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+        
+        .scanner-preview video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .scanner-controls {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .scanner-result {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: var(--light);
+            border-radius: 10px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        
+        /* AI Chatbot Styles */
+        .chatbot-container {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            height: 500px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .chatbot-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .chatbot-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+        
+        .chatbot-messages {
+            flex: 1;
+            overflow-y: auto;
+            margin-bottom: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+        
+        .message {
+            max-width: 80%;
+            padding: 0.8rem 1rem;
+            border-radius: 15px;
+            font-size: 0.9rem;
+        }
+        
+        .bot-message {
+            align-self: flex-start;
+            background: var(--light);
+            border-bottom-left-radius: 5px;
+        }
+        
+        .user-message {
+            align-self: flex-end;
+            background: var(--primary);
+            color: white;
+            border-bottom-right-radius: 5px;
+        }
+        
+        .chatbot-input {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .chatbot-input input {
+            flex: 1;
+            padding: 0.8rem 1rem;
+            border: 2px solid var(--secondary);
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .chatbot-input button {
+            padding: 0 1rem;
+            border-radius: 10px;
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .modal-header {
+            padding: 1rem;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-body {
+            padding: 1.5rem;
+            overflow-y: auto;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-baby-carriage"></i>
+            <h1>Paripakvata</h1>
+        </div>
+        <div class="nav-links">
+            <a href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a>
+            <a href="tracker.html"><i class="fas fa-chart-line"></i> Tracker</a>
+            <a href="resources.html"><i class="fas fa-book"></i> Resources</a>
+            <a href="community.html" class="active"><i class="fas fa-users"></i> Community</a>
+        </div>
+        <div class="user-profile">
+            <div class="user-avatar-small">ME</div>
+        </div>
+    </nav>
+    
+    <div class="dashboard-container">
+        <div class="main-content">
+            <div class="section-header">
+                <h2><i class="fas fa-users"></i> Community Forum</h2>
+                <p>Connect with other expecting mothers and share your experiences</p>
+            </div>
+            
+            <div class="forum-container">
+                <h3>Groups by Due Date Month</h3>
+                <div class="due-date-groups">
+                    <div class="due-date-group">January 2024</div>
+                    <div class="due-date-group active">February 2024</div>
+                    <div class="due-date-group">March 2024</div>
+                    <div class="due-date-group">April 2024</div>
+                    <div class="due-date-group">May 2024</div>
+                    <div class="due-date-group">June 2024</div>
+                </div>
+                
+                <div class="forum-posts">
+                    <div class="forum-post">
+                        <div class="post-header">
+                            <div class="user-avatar">SM</div>
+                            <div>
+                                <h4>Sarah M.</h4>
+                                <p>Due February 15, 2024</p>
+                            </div>
+                        </div>
+                        <p>Has anyone else been experiencing really bad heartburn? I'm 24 weeks and it's been keeping me up at night. Any remedies that worked for you?</p>
+                        <div class="post-actions">
+                            <button><i class="fas fa-heart"></i> 12</button>
+                            <button><i class="fas fa-comment"></i> 8 comments</button>
+                            <button><i class="fas fa-share"></i> Share</button>
+                        </div>
+                    </div>
+                    
+                    <div class="forum-post">
+                        <div class="post-header">
+                            <div class="user-avatar">JP</div>
+                            <div>
+                                <h4>Jessica P.</h4>
+                                <p>Due February 22, 2024</p>
+                            </div>
+                        </div>
+                        <p>Just had my glucose test yesterday and passed! For those nervous about it, it wasn't as bad as I thought. The drink was super sweet but manageable. The worst part was the waiting!</p>
+                        <div class="post-actions">
+                            <button><i class="fas fa-heart"></i> 24</button>
+                            <button><i class="fas fa-comment"></i> 15 comments</button>
+                            <button><i class="fas fa-share"></i> Share</button>
+                        </div>
+                    </div>
+                    
+                    <div class="forum-post">
+                        <div class="post-header">
+                            <div class="user-avatar">AL</div>
+                            <div>
+                                <h4>Amanda L.</h4>
+                                <p>Due February 5, 2024</p>
+                            </div>
+                        </div>
+                        <p>Baby shower planning tips? I want something simple but memorable. Did you do virtual or in-person showers? What games worked well?</p>
+                        <div class="post-actions">
+                            <button><i class="fas fa-heart"></i> 8</button>
+                            <button><i class="fas fa-comment"></i> 5 comments</button>
+                            <button><i class="fas fa-share"></i> Share</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="new-post-form">
+                    <h4>Start a new discussion</h4>
+                    <textarea placeholder="What would you like to share with the community?"></textarea>
+                    <button class="btn">
+                        <i class="fas fa-paper-plane"></i> Post Discussion
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Document Scanner Section -->
+            <div class="scanner-container">
+                <div class="scanner-header">
+                    <h3><i class="fas fa-camera"></i> Document Scanner</h3>
+                    <button class="btn btn-secondary" id="openScannerBtn">
+                        <i class="fas fa-qrcode"></i> Scan Document
+                    </button>
+                </div>
+                <p>Upload or scan medical documents, prescriptions, or ultrasound images to share with the community or get AI analysis.</p>
+            </div>
+        </div>
+        
+        <div class="sidebar">
+            <!-- AI Chatbot Section -->
+            <div class="chatbot-container">
+                <div class="chatbot-header">
+                    <div class="chatbot-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>BlossomBot</h3>
+                </div>
+                <div class="chatbot-messages" id="chatbotMessages">
+                    <div class="message bot-message">
+                        Hi there! I'm BlossomBot, your pregnancy AI assistant. How can I help you today?
+                    </div>
+                </div>
+                <div class="chatbot-input">
+                    <input type="text" id="chatbotInput" placeholder="Ask me anything about pregnancy...">
+                    <button class="btn" id="sendMessageBtn">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Document Scanner Modal -->
+    <div class="modal" id="scannerModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Document Scanner</h3>
+                <button class="close-modal" id="closeScannerModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="scanner-preview" id="scannerPreview">
+                    <p>No camera feed available</p>
+                </div>
+                <div class="scanner-controls">
+                    <button class="btn" id="startCameraBtn">
+                        <i class="fas fa-camera"></i> Start Camera
+                    </button>
+                    <button class="btn btn-secondary" id="captureBtn" disabled>
+                        <i class="fas fa-camera-retro"></i> Capture
+                    </button>
+                    <button class="btn" id="uploadBtn">
+                        <i class="fas fa-upload"></i> Upload
+                    </button>
+                    <input type="file" id="fileInput" accept="image/*" style="display: none;">
+                </div>
+                <div class="scanner-result" id="scannerResult">
+                    <p>Extracted text will appear here...</p>
+                </div>
+                <button class="btn" id="analyzeBtn" style="margin-top: 1rem; display: none;">
+                    <i class="fas fa-brain"></i> Analyze with AI
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Firebase initialization would go here in a real app
+        // For now, we'll simulate the functionality
+        
+        // Filter posts by due date group
+        document.querySelectorAll('.due-date-group').forEach(group => {
+            group.addEventListener('click', function() {
+                document.querySelector('.due-date-group.active').classList.remove('active');
+                this.classList.add('active');
+                
+                // In a real app, this would filter posts from the database
+                const month = this.textContent;
+                console.log('Filtering posts for:', month);
+            });
+        });
+        
+        // New post submission
+        document.querySelector('.new-post-form button').addEventListener('click', function() {
+            const textarea = document.querySelector('.new-post-form textarea');
+            const content = textarea.value.trim();
+            
+            if (content) {
+                // Show loading state
+                const btn = this;
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Posting...';
+                btn.disabled = true;
+                
+                // In a real app, this would save to Firestore
+                setTimeout(() => {
+                    // Simulate post submission
+                    console.log('New post content:', content);
+                    
+                    // Add the new post to the top of the list
+                    addNewPost(content);
+                    
+                    // Reset the form
+                    textarea.value = '';
+                    btn.innerHTML = '<i class="fas fa-paper-plane"></i> Post Discussion';
+                    btn.disabled = false;
+                }, 1500);
+            }
+        });
+        
+        function addNewPost(content) {
+            const forumPosts = document.querySelector('.forum-posts');
+            
+            // Get user initials for avatar (in a real app, this would come from auth)
+            let initials = 'ME';
+            
+            const newPost = document.createElement('div');
+            newPost.className = 'forum-post';
+            newPost.innerHTML = `
+                <div class="post-header">
+                    <div class="user-avatar">${initials}</div>
+                    <div>
+                        <h4>You</h4>
+                        <p>Just now</p>
+                    </div>
+                </div>
+                <p>${content}</p>
+                <div class="post-actions">
+                    <button><i class="fas fa-heart"></i> 0</button>
+                    <button><i class="fas fa-comment"></i> 0 comments</button>
+                    <button><i class="fas fa-share"></i> Share</button>
+                </div>
+            `;
+            
+            forumPosts.prepend(newPost);
+        }
+        
+        // Like button functionality
+        document.addEventListener('click', function(e) {
+            if (e.target.closest('.post-actions button:first-child')) {
+                const button = e.target.closest('button');
+                const icon = button.querySelector('i');
+                const countSpan = button.querySelector('span') || document.createElement('span');
+                
+                if (icon.classList.contains('fas')) {
+                    // Already liked
+                    icon.classList.remove('fas');
+                    icon.classList.add('far');
+                    const count = parseInt(countSpan.textContent || '0');
+                    countSpan.textContent = count > 0 ? count - 1 : 0;
+                } else {
+                    // Not liked yet
+                    icon.classList.remove('far');
+                    icon.classList.add('fas');
+                    const count = parseInt(countSpan.textContent || '0');
+                    countSpan.textContent = count + 1;
+                }
+                
+                if (!button.querySelector('span')) {
+                    button.appendChild(countSpan);
+                }
+            }
+        });
+        
+        // Document Scanner Functionality
+        const scannerModal = document.getElementById('scannerModal');
+        const openScannerBtn = document.getElementById('openScannerBtn');
+        const closeScannerModal = document.getElementById('closeScannerModal');
+        const startCameraBtn = document.getElementById('startCameraBtn');
+        const captureBtn = document.getElementById('captureBtn');
+        const uploadBtn = document.getElementById('uploadBtn');
+        const fileInput = document.getElementById('fileInput');
+        const scannerPreview = document.getElementById('scannerPreview');
+        const scannerResult = document.getElementById('scannerResult');
+        const analyzeBtn = document.getElementById('analyzeBtn');
+        
+        let stream = null;
+        let capturedImage = null;
+        
+        openScannerBtn.addEventListener('click', () => {
+            scannerModal.style.display = 'flex';
+        });
+        
+        closeScannerModal.addEventListener('click', () => {
+            scannerModal.style.display = 'none';
+            stopCamera();
+        });
+        
+        startCameraBtn.addEventListener('click', async () => {
+            try {
+                stream = await navigator.mediaDevices.getUserMedia({ 
+                    video: { facingMode: 'environment' },
+                    audio: false 
+                });
+                scannerPreview.innerHTML = '<video autoplay playsinline></video>';
+                const video = scannerPreview.querySelector('video');
+                video.srcObject = stream;
+                captureBtn.disabled = false;
+                startCameraBtn.disabled = true;
+            } catch (err) {
+                console.error('Error accessing camera:', err);
+                scannerPreview.innerHTML = '<p>Could not access camera. Please try uploading an image instead.</p>';
+            }
+        });
+        
+        captureBtn.addEventListener('click', () => {
+            if (!stream) return;
+            
+            const video = scannerPreview.querySelector('video');
+            const canvas = document.createElement('canvas');
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+            
+            capturedImage = canvas.toDataURL('image/jpeg');
+            scannerPreview.innerHTML = `<img src="${capturedImage}" alt="Captured document">`;
+            stopCamera();
+            
+            // Extract text from image
+            extractTextFromImage(capturedImage);
+        });
+        
+        uploadBtn.addEventListener('click', () => {
+            fileInput.click();
+        });
+        
+        fileInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                capturedImage = event.target.result;
+                scannerPreview.innerHTML = `<img src="${capturedImage}" alt="Uploaded document">`;
+                
+                // Extract text from image
+                extractTextFromImage(capturedImage);
+            };
+            reader.readAsDataURL(file);
+        });
+        
+        analyzeBtn.addEventListener('click', () => {
+            const extractedText = scannerResult.textContent;
+            if (!extractedText) return;
+            
+            // In a real app, this would call an AI API
+            simulateAIAnalysis(extractedText);
+        });
+        
+        function stopCamera() {
+            if (stream) {
+                stream.getTracks().forEach(track => track.stop());
+                stream = null;
+            }
+            captureBtn.disabled = true;
+            startCameraBtn.disabled = false;
+        }
+        
+        async function extractTextFromImage(imageData) {
+            scannerResult.innerHTML = '<p><i class="fas fa-spinner fa-spin"></i> Extracting text...</p>';
+            analyzeBtn.style.display = 'none';
+            
+            try {
+                // Using Tesseract.js for OCR
+                const result = await Tesseract.recognize(
+                    imageData,
+                    'eng',
+                    { logger: m => console.log(m) }
+                );
+                
+                scannerResult.innerHTML = `<p><strong>Extracted Text:</strong></p><p>${result.data.text || 'No text found'}</p>`;
+                
+                if (result.data.text) {
+                    analyzeBtn.style.display = 'block';
+                }
+            } catch (err) {
+                console.error('OCR Error:', err);
+                scannerResult.innerHTML = '<p>Error extracting text. Please try another image.</p>';
+            }
+        }
+        
+        function simulateAIAnalysis(text) {
+            scannerResult.innerHTML += '<p><i class="fas fa-spinner fa-spin"></i> Analyzing with AI...</p>';
+            
+            setTimeout(() => {
+                // Simulated AI response
+                let response = "Based on the document, I can see this appears to be ";
+                
+                if (text.toLowerCase().includes('ultrasound') || text.toLowerCase().includes('sonogram')) {
+                    response += "an ultrasound report. The measurements appear normal for a pregnancy at this stage. ";
+                    response += "The fetal heart rate is within the healthy range (120-160 bpm).";
+                } else if (text.toLowerCase().includes('prescription') || text.toLowerCase().includes('medication')) {
+                    response += "a prescription. This medication is commonly prescribed during pregnancy for ";
+                    response += "the condition mentioned. Always consult your doctor about any medications.";
+                } else if (text.toLowerCase().includes('blood') || text.toLowerCase().includes('test')) {
+                    response += "a blood test result. The values appear to be within normal ranges for pregnancy. ";
+                    response += "Your iron levels look good, which is important for fetal development.";
+                } else {
+                    response += "a medical document related to your pregnancy. While I can't provide specific medical advice, ";
+                    response += "I recommend discussing this with your healthcare provider during your next appointment.";
+                }
+                
+                scannerResult.innerHTML += `<p><strong>AI Analysis:</strong></p><p>${response}</p>`;
+            }, 2000);
+        }
+        
+        // AI Chatbot Functionality
+        const chatbotMessages = document.getElementById('chatbotMessages');
+        const chatbotInput = document.getElementById('chatbotInput');
+        const sendMessageBtn = document.getElementById('sendMessageBtn');
+        
+        sendMessageBtn.addEventListener('click', sendMessage);
+        chatbotInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+        
+        function sendMessage() {
+            const message = chatbotInput.value.trim();
+            if (!message) return;
+            
+            // Add user message
+            addMessage(message, 'user');
+            chatbotInput.value = '';
+            
+            // Simulate bot typing
+            setTimeout(() => {
+                const botResponse = generateBotResponse(message);
+                addMessage(botResponse, 'bot');
+                
+                // Scroll to bottom
+                chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+            }, 1000);
+        }
+        
+        function addMessage(text, sender) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}-message`;
+            messageDiv.innerHTML = `<p>${text}</p>`;
+            chatbotMessages.appendChild(messageDiv);
+            
+            // Scroll to bottom
+            chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+        }
+        
+        function generateBotResponse(message) {
+            const lowerMessage = message.toLowerCase();
+            
+            if (lowerMessage.includes('heartburn') || lowerMessage.includes('acid reflux')) {
+                return "Heartburn is common during pregnancy due to hormonal changes. Try eating smaller meals, avoiding spicy/fatty foods, and sleeping with your head elevated. You can also ask your doctor about pregnancy-safe antacids.";
+            } else if (lowerMessage.includes('glucose') || lowerMessage.includes('sugar test')) {
+                return "The glucose screening test checks for gestational diabetes. It's usually done between 24-28 weeks. The drink contains 50g of sugar. If results are high, you'll need a longer glucose tolerance test.";
+            } else if (lowerMessage.includes('shower') || lowerMessage.includes('baby shower')) {
+                return "Popular baby shower games include: Baby bingo, Guess the baby food flavor, Diaper raffle, and Baby name suggestions. For virtual showers, consider online versions of these games or a shared slideshow of baby name meanings.";
+            } else if (lowerMessage.includes('exercise') || lowerMessage.includes('workout')) {
+                return "Most exercises are safe during pregnancy if you were active before. Walking, swimming, and prenatal yoga are excellent choices. Avoid contact sports, hot yoga, and exercises lying flat on your back after the first trimester.";
+            } else if (lowerMessage.includes('food') || lowerMessage.includes('diet') || lowerMessage.includes('eat')) {
+                return "Focus on a balanced diet with plenty of fruits, vegetables, whole grains, lean proteins, and dairy. Avoid raw fish, undercooked meats, unpasteurized dairy, and limit caffeine to 200mg/day. Stay hydrated!";
+            } else if (lowerMessage.includes('sleep') || lowerMessage.includes('tired')) {
+                return "Fatigue is very common, especially in first and third trimesters. Try sleeping on your left side with a pillow between your knees. Establish a relaxing bedtime routine and nap when possible.";
+            } else {
+                const randomResponses = [
+                    "I'm here to help with pregnancy-related questions. Could you tell me more about what you're experiencing?",
+                    "That's an interesting question! For pregnancy-specific advice, I recommend consulting with your healthcare provider.",
+                    "Many moms have similar questions during pregnancy. Would you like me to connect you with relevant resources?",
+                    "I'm designed to provide general pregnancy information. For personal medical advice, please consult your doctor."
+                ];
+                return randomResponses[Math.floor(Math.random() * randomResponses.length)];
+            }
+        }
+    </script>
+</body>
+</html>

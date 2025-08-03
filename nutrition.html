@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pregnancy Nutrition | Paripakvata</title>
+    <style>
+        /* Base styles from index.html */
+        :root {
+            --primary: #FF85A2;
+            --primary-light: #FFB6C1;
+            --secondary: #FFD6E0;
+            --accent: #A78AFF;
+            --accent-light: #D9CCFF;
+            --light: #FFF4F6;
+            --dark: #5E2B42;
+            --text: #4A2B3A;
+            --pink-gradient: linear-gradient(135deg, #FF85A2, #FFB6C1);
+            --purple-gradient: linear-gradient(135deg, #A78AFF, #D9CCFF);
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+        
+        /* Navbar styles from index.html */
+        .navbar {
+            background: var(--pink-gradient);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            display: flex;
+            align-items: center;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+        }
+        
+        .logo-icon {
+            margin-right: 10px;
+            font-size: 2rem;
+            filter: drop-shadow(1px 1px 2px rgba(0,0,0,0.2));
+        }
+        
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+                /* Feature section styles */
+        .features {
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+        
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: var(--text);
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            opacity: 0.9;
+        }
+        
+        .nutrient-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .nutrient-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: left;
+            border-top: 4px solid var(--primary);
+        }
+        
+        .nutrient-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 28px rgba(0,0,0,0.12);
+        }
+        
+        .nutrient-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            background: var(--secondary);
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+        
+        .nutrient-title {
+            font-size: 1.5rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+        
+        .nutrient-desc {
+            color: var(--text);
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+        }
+        
+        .food-sources {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        
+        .food-tag {
+            background: var(--accent-light);
+            color: var(--dark);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .section-subtitle {
+                font-size: 1rem;
+            }
+            
+            .nutrient-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            <span class="logo-icon">🌸</span>
+            <span>Paripakvata</span>
+        </div>
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="#">Nutrition</a>
+            <a href="#">Wellness</a>
+            <a href="#">Community</a>
+            <a href="#">Due Date Calculator</a>
+        </div>
+    </nav>
+
+    <!-- Feature Section -->
+    <section class="features">
+        <h2 class="section-title">Essential Pregnancy Nutrition</h2>
+        <p class="section-subtitle">Discover the key nutrients you and your baby need during this special time, along with delicious food sources to incorporate into your diet.</p>
+        
+        <div class="nutrient-cards">
+            <!-- Folic Acid Card -->
+            <div class="nutrient-card">
+                <div class="nutrient-icon">🍃</div>
+                <h3 class="nutrient-title">Folic Acid</h3>
+                <p class="nutrient-desc">Crucial for preventing neural tube defects and supporting baby's brain development, especially in early pregnancy.</p>
+                <h4>Food Sources:</h4>
+                <div class="food-sources">
+                    <span class="food-tag">Leafy Greens</span>
+                    <span class="food-tag">Fortified Cereals</span>
+                    <span class="food-tag">Citrus Fruits</span>
+                    <span class="food-tag">Beans</span>
+                </div>
+            </div>
+            
+            <!-- Iron Card -->
+            <div class="nutrient-card">
+                <div class="nutrient-icon">💪</div>
+                <h3 class="nutrient-title">Iron</h3>
+                <p class="nutrient-desc">Supports increased blood volume and prevents anemia. Helps deliver oxygen to your baby.</p>
+                <h4>Food Sources:</h4>
+                <div class="food-sources">
+                    <span class="food-tag">Lean Red Meat</span>
+                    <span class="food-tag">Spinach</span>
+                    <span class="food-tag">Lentils</span>
+                    <span class="food-tag">Fortified Grains</span>
+                </div>
+            </div>
+            
+            <!-- Calcium Card -->
+            <div class="nutrient-card">
+                <div class="nutrient-icon">🥛</div>
+                <h3 class="nutrient-title">Calcium</h3>
+                <p class="nutrient-desc">Builds baby's bones and teeth while protecting your own bone density.</p>
+                <h4>Food Sources:</h4>
+                <div class="food-sources">
+                    <span class="food-tag">Dairy Products</span>
+                    <span class="food-tag">Almonds</span>
+                    <span class="food-tag">Tofu</span>
+                    <span class="food-tag">Kale</span>
+                </div>
+            </div>
+            
+            <!-- Omega-3 Card -->
+            <div class="nutrient-card">
+                <div class="nutrient-icon">🐟</div>
+                <h3 class="nutrient-title">Omega-3 Fatty Acids</h3>
+                <p class="nutrient-desc">Supports baby's brain and eye development. May reduce risk of preterm birth.</p>
+                <h4>Food Sources:</h4>
+                <div class="food-sources">
+                    <span class="food-tag">Salmon</span>
+                    <span class="food-tag">Chia Seeds</span>
+                    <span class="food-tag">Walnuts</span>
+                    <span class="food-tag">Flaxseeds</span>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

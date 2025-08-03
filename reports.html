@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Reports | Paripakvata</title>
+    <style>
+        /* Base styles from index.html */
+        :root {
+            --primary: #FF85A2;
+            --primary-light: #FFB6C1;
+            --secondary: #FFD6E0;
+            --accent: #A78AFF;
+            --accent-light: #D9CCFF;
+            --light: #FFF4F6;
+            --dark: #5E2B42;
+            --text: #4A2B3A;
+            --pink-gradient: linear-gradient(135deg, #FF85A2, #FFB6C1);
+            --purple-gradient: linear-gradient(135deg, #A78AFF, #D9CCFF);
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+        
+        /* Navbar styles from index.html */
+        .navbar {
+            background: var(--pink-gradient);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            display: flex;
+            align-items: center;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+        }
+        
+        .logo-icon {
+            margin-right: 10px;
+            font-size: 2rem;
+            filter: drop-shadow(1px 1px 2px rgba(0,0,0,0.2));
+        }
+        
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+        
+        .nav-links a:hover {
+            transform: translateY(-2px);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: white;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .btn {
+            background-color: var(--accent);
+            color: white;
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            box-shadow: 0 4px 12px rgba(167, 138, 255, 0.3);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(167, 138, 255, 0.4);
+            background-color: var(--accent-light);
+        }
+        
+        /* Page-specific styles */
+        .page-header {
+            background: url('https://images.unsplash.com/photo-1579684385127-1ef15d508118?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') center/cover;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            color: white;
+        }
+        
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(94, 43, 66, 0.85), rgba(255, 133, 162, 0.7));
+        }
+        
+        .page-header-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            padding: 0 2rem;
+        }
+        
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .page-header p {
+            font-size: 1.2rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+        
+        .reports-container {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+        
+        .reports-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .report-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .report-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+        
+        .report-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .report-content {
+            padding: 1.5rem;
+        }
+        
+        .report-content h3 {
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+        
+        .report-content p {
+            margin-bottom: 1.5rem;
+            color: var(--text);
+        }
+        
+        .report-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+            color: var(--text);
+            margin-top: 1rem;
+        }
+        
+        .upload-section {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 3rem 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+        
+        .upload-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .file-upload {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .file-upload input[type="file"] {
+            display: none;
+        }
+        
+        .file-upload-label {
+            padding: 1rem 2rem;
+            background: var(--light);
+            border: 2px dashed var(--primary-light);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            max-width: 400px;
+        }
+        
+        .file-upload-label:hover {
+            background: var(--secondary);
+        }
+        
+        /* Footer styles from index.html */
+        footer {
+            background: linear-gradient(135deg, var(--dark), #3D1E2F);
+            color: white;
+            text-align: center;
+            padding: 4rem 2rem 2rem;
+        }
+        
+        .footer-logo {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer-logo i {
+            font-size: 2rem;
+            margin-right: 10px;
+            color: var(--primary-light);
+        }
+        
+        .footer-logo h2 {
+            font-size: 1.8rem;
+            margin: 0;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+        
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary-light);
+        }
+        
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+        }
+        
+        .social-icon:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            margin-top: 2rem;
+            color: rgba(255,255,255,0.7);
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .reports-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-seedling logo-icon"></i>
+            Paripakvata
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="tracker.html">Pregnancy Tracker</a>
+            <a href="reports.html" class="active">Health Reports</a>
+            <a href="community.html">Community</a>
+            <a href="nutrition.html">Nutrition</a>
+            <a href="login.html" class="btn">Sign In</a>
+        </div>
+    </nav>
+    
+    <div class="page-header">
+        <div class="page-header-content">
+            <h1>Your Health Reports</h1>
+            <p>Securely store, organize, and understand all your medical documents in one place with our AI-powered analysis</p>
+        </div>
+    </div>
+    
+    <div class="reports-container">
+        <div class="upload-section">
+            <i class="fas fa-cloud-upload-alt upload-icon"></i>
+            <h2>Upload Your Medical Reports</h2>
+            <p>Keep all your pregnancy-related documents organized and accessible. Our AI will analyze your reports and highlight important information.</p>
+            
+            <div class="file-upload">
+                <input type="file" id="report-upload" accept=".pdf,.jpg,.png,.jpeg">
+                <label for="report-upload" class="file-upload-label">
+                    <i class="fas fa-file-medical"></i> Drag & drop files or click to browse
+                </label>
+                <button class="btn">Analyze with AI</button>
+            </div>
+        </div>
+        
+        <h2>Your Recent Reports</h2>
+        <div class="reports-grid">
+            <div class="report-card">
+                <div class="report-image" style="background-image: url('https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                <div class="report-content">
+                    <h3>Ultrasound Scan - Week 20</h3>
+                    <p>Detailed morphology scan showing normal fetal development and anatomy.</p>
+                    <div class="report-meta">
+                        <span><i class="far fa-calendar-alt"></i> May 15, 2023</span>
+                        <span><i class="fas fa-check-circle" style="color: #4CAF50;"></i> Normal Results</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="report-card">
+                <div class="report-image" style="background-image: url('https://images.unsplash.com/photo-1530026186672-2cd00ffc50fe?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                <div class="report-content">
+                    <h3>Blood Test Results</h3>
+                    <p>Complete blood count, glucose screening, and iron levels analysis.</p>
+                    <div class="report-meta">
+                        <span><i class="far fa-calendar-alt"></i> April 28, 2023</span>
+                        <span><i class="fas fa-exclamation-triangle" style="color: #FFC107;"></i> Low Iron</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="report-card">
+                <div class="report-image" style="background-image: url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                <div class="report-content">
+                    <h3>First Trimester Screening</h3>
+                    <p>Combined test results including nuchal translucency ultrasound and blood work.</p>
+                    <div class="report-meta">
+                        <span><i class="far fa-calendar-alt"></i> March 10, 2023</span>
+                        <span><i class="fas fa-check-circle" style="color: #4CAF50;"></i> Low Risk</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="footer-logo">
+            <i class="fas fa-seedling"></i>
+            <h2>Paripakvata</h2>
+        </div>
+        
+        <p>Your trusted companion through every stage of pregnancy</p>
+        
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="terms.html">Terms of Service</a>
+            <a href="contact.html">Contact</a>
+            <a href="faq.html">FAQ</a>
+        </div>
+        
+        <div class="social-icons">
+            <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-pinterest-p"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+        </div>
+        
+        <p class="copyright">&copy; 2023 Paripakvata. All rights reserved.</p>
+    </footer>
+    
+    <script>
+        // Simple file upload feedback
+        document.getElementById('report-upload').addEventListener('change', function(e) {
+            const label = document.querySelector('.file-upload-label');
+            if (this.files.length > 0) {
+                label.innerHTML = `<i class="fas fa-check-circle"></i> ${this.files.length} file(s) selected`;
+                label.style.borderColor = '#4CAF50';
+                label.style.color = '#4CAF50';
+            }
+        });
+    </script>
+</body>
+</html>

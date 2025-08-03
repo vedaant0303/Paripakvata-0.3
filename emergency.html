@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Resources | Paripakvata</title>
+    <style>
+        /* Reuse your existing styles */
+        :root {
+            --primary: #FF85A2;
+            --primary-light: #FFB6C1;
+            --secondary: #FFD6E0;
+            --accent: #A78AFF;
+            --accent-light: #D9CCFF;
+            --light: #FFF4F6;
+            --dark: #5E2B42;
+            --text: #4A2B3A;
+            --pink-gradient: linear-gradient(135deg, #FF85A2, #FFB6C1);
+            --purple-gradient: linear-gradient(135deg, #A78AFF, #D9CCFF);
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+        
+        /* Reused navbar styles */
+        .navbar {
+            background: var(--pink-gradient);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            display: flex;
+            align-items: center;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+        }
+        
+        .logo-icon {
+            margin-right: 10px;
+            font-size: 2rem;
+            filter: drop-shadow(1px 1px 2px rgba(0,0,0,0.2));
+        }
+        
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+        
+        .nav-links a:hover {
+            transform: translateY(-2px);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: white;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .btn {
+            background-color: var(--accent);
+            color: white;
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            box-shadow: 0 4px 12px rgba(167, 138, 255, 0.3);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(167, 138, 255, 0.4);
+            background-color: var(--accent-light);
+        }
+        
+        /* Emergency Page Specific Styles */
+        .emergency-header {
+            background: var(--dark);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+        
+        .emergency-header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+        }
+        
+        .emergency-header p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .emergency-hotline {
+            background: var(--primary);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 2rem auto;
+            max-width: 600px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .emergency-hotline i {
+            font-size: 2.5rem;
+            margin-right: 1.5rem;
+        }
+        
+        .emergency-number {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+        
+        .warning-section {
+            padding: 4rem 2rem;
+            background-color: white;
+        }
+        
+        .warning-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .warning-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            border-left: 5px solid var(--primary);
+            transition: all 0.3s ease;
+        }
+        
+        .warning-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .warning-card h3 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .warning-card h3 i {
+            margin-right: 10px;
+        }
+        
+        .warning-card ul {
+            padding-left: 1.5rem;
+        }
+        
+        .warning-card li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .resources-section {
+            padding: 4rem 2rem;
+            background: var(--light);
+        }
+        
+        .resource-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .resource-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .resource-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .resource-card h3 {
+            color: var(--dark);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .resource-card h3 i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+        
+        .resource-card p {
+            margin-bottom: 1.5rem;
+        }
+        
+        .action-plan {
+            padding: 4rem 2rem;
+            background: var(--purple-gradient);
+            color: white;
+        }
+        
+        .action-steps {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .step {
+            display: flex;
+            margin-bottom: 2rem;
+            align-items: flex-start;
+        }
+        
+        .step-number {
+            background: white;
+            color: var(--accent);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin-right: 1.5rem;
+            flex-shrink: 0;
+        }
+        
+        .step-content h3 {
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Footer styles (reused from main page) */
+        footer {
+            background: linear-gradient(135deg, var(--dark), #3D1E2F);
+            color: white;
+            text-align: center;
+            padding: 4rem 2rem 2rem;
+        }
+        
+        .footer-logo {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer-logo i {
+            font-size: 2rem;
+            margin-right: 10px;
+            color: var(--primary-light);
+        }
+        
+        .footer-logo h2 {
+            font-size: 1.8rem;
+            margin: 0;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+        
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary-light);
+        }
+        
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+        }
+        
+        .social-icon:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            margin-top: 2rem;
+            color: rgba(255,255,255,0.7);
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .emergency-header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .emergency-hotline {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .emergency-hotline i {
+                margin-right: 0;
+                margin-bottom: 1rem;
+            }
+            
+            .step {
+                flex-direction: column;
+            }
+            
+            .step-number {
+                margin-right: 0;
+                margin-bottom: 1rem;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-seedling logo-icon"></i>
+            Paripakvata
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="tracker.html">Pregnancy Tracker</a>
+            <a href="reports.html">Health Reports</a>
+            <a href="community.html">Community</a>
+            <a href="nutrition.html">Nutrition</a>
+            <a href="login.html" class="btn">Sign In</a>
+        </div>
+    </nav>
+    
+    <header class="emergency-header">
+        <h1>Emergency Pregnancy Resources</h1>
+        <p>Important safety information and emergency contacts for you and your baby</p>
+    </header>
+    
+    <section class="warning-section">
+        <div class="emergency-hotline">
+            <i class="fas fa-phone-alt"></i>
+            <div>
+                <p>Emergency Medical Services</p>
+                <div class="emergency-number">911</div>
+                <p>Or your local emergency number</p>
+            </div>
+        </div>
+        
+        <h2 style="text-align: center; margin-bottom: 2rem; color: var(--dark);">When to Seek Immediate Medical Attention</h2>
+        
+        <div class="warning-grid">
+            <div class="warning-card">
+                <h3><i class="fas fa-exclamation-triangle"></i> First Trimester</h3>
+                <ul>
+                    <li>Severe abdominal pain</li>
+                    <li>Heavy bleeding (like a period)</li>
+                    <li>Dizziness or fainting</li>
+                    <li>Severe nausea/vomiting (can't keep liquids down)</li>
+                </ul>
+            </div>
+            
+            <div class="warning-card">
+                <h3><i class="fas fa-exclamation-triangle"></i> Second Trimester</h3>
+                <ul>
+                    <li>Regular contractions before 37 weeks</li>
+                    <li>Sudden gush of fluid from vagina</li>
+                    <li>Severe headache with vision changes</li>
+                    <li>Decreased fetal movement</li>
+                </ul>
+            </div>
+            
+            <div class="warning-card">
+                <h3><i class="fas fa-exclamation-triangle"></i> Third Trimester</h3>
+                <ul>
+                    <li>Contractions every 5 minutes for an hour</li>
+                    <li>Vaginal bleeding</li>
+                    <li>Sudden severe swelling</li>
+                    <li>No fetal movement for 12 hours</li>
+                </ul>
+            </div>
+            
+            <div class="warning-card">
+                <h3><i class="fas fa-exclamation-triangle"></i> Any Time</h3>
+                <ul>
+                    <li>High fever (over 101°F/38.3°C)</li>
+                    <li>Difficulty breathing</li>
+                    <li>Chest pain or palpitations</li>
+                    <li>Thoughts of harming yourself or baby</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    
+    <section class="resources-section">
+        <h2 style="text-align: center; margin-bottom: 2rem; color: var(--dark);">Additional Emergency Resources</h2>
+        
+        <div class="resource-cards">
+            <div class="resource-card">
+                <h3><i class="fas fa-hospital"></i> Nearest Hospitals</h3>
+                <p>Locate the closest maternity hospitals and birthing centers with 24/7 emergency services.</p>
+                <a href="#" class="btn">Find Hospitals</a>
+            </div>
+            
+            <div class="resource-card">
+                <h3><i class="fas fa-ambulance"></i> Emergency Contacts</h3>
+                <p>Save important numbers including your doctor, midwife, and emergency contacts.</p>
+                <a href="#" class="btn">Save Contacts</a>
+            </div>
+            
+            <div class="resource-card">
+                <h3><i class="fas fa-heartbeat"></i> Poison Control</h3>
+                <p>24/7 hotline for accidental ingestions or exposures during pregnancy.</p>
+                <div class="emergency-number" style="font-size: 1.5rem;">1-800-222-1222</div>
+                <a href="tel:18002221222" class="btn">Call Now</a>
+            </div>
+        </div>
+    </section>
+    
+    <section class="action-plan">
+        <h2 style="text-align: center; margin-bottom: 2rem;">Emergency Action Plan</h2>
+        
+        <div class="action-steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>Prepare Your Information</h3>
+                    <p>Keep your medical records, insurance information, and emergency contacts in an easily accessible place.</p>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>Know Your Route</h3>
+                    <p>Plan the fastest route to your hospital and have a backup transportation plan.</p>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>Pack an Emergency Bag</h3>
+                    <p>Include essentials like ID, insurance cards, medications list, and comfortable clothing.</p>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h3>Communicate Your Plan</h3>
+                    <p>Share your emergency plan with family members, friends, or coworkers who may need to assist you.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="footer-logo">
+            <i class="fas fa-seedling"></i>
+            <h2>Paripakvata</h2>
+        </div>
+        
+        <p>Your trusted companion through every stage of pregnancy</p>
+        
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="terms.html">Terms of Service</a>
+            <a href="contact.html">Contact</a>
+            <a href="faq.html">FAQ</a>
+        </div>
+        
+        <div class="social-icons">
+            <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-pinterest-p"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+        </div>
+        
+        <p class="copyright">&copy; 2023 Paripakvata. All rights reserved.</p>
+    </footer>
+    
+    <script>
+        // Simple functionality to make emergency numbers clickable
+        document.querySelectorAll('.emergency-number').forEach(el => {
+            if(el.textContent.match(/\d{3}/)) {
+                el.addEventListener('click', () => {
+                    window.location.href = 'tel:' + el.textContent;
+                });
+                el.style.cursor = 'pointer';
+            }
+        });
+    </script>
+</body>
+</html>
